@@ -1,9 +1,9 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 100%; height: 100%; background: #0d1a12; overflow: hidden;
   font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
-#app { position: relative; width: 1280px; height: 720px; margin: 0 auto;
-  background: #12241a; overflow: hidden; box-shadow: 0 0 60px rgba(0,0,0,.7); }
-#game { display: block; width: 1280px; height: 720px; }
+#app { position: relative; width: 100vw; height: 100vh; margin: 0;
+  background: #12241a; overflow: hidden; }
+#game { display: block; width: 100%; height: 100%; }
 .panel { position: absolute; background: rgba(12, 24, 16, .78); border: 1px solid rgba(255, 220, 150, .35);
   border-radius: 12px; color: #f5ead0; backdrop-filter: blur(2px); }
 .hidden { display: none !important; }
@@ -36,6 +36,13 @@ html, body { width: 100%; height: 100%; background: #0d1a12; overflow: hidden;
 
 /* objective */
 #objective { top: 64px; left: 50%; transform: translateX(-50%); padding: 7px 16px; font-size: 13px; color: #ffe9a8; white-space: nowrap; }
+
+/* quest tracker */
+#quests { top: 188px; left: 12px; padding: 10px 12px; width: 250px; }
+#quests-title { font-size: 14px; font-weight: bold; color: #ffe9a8; margin-bottom: 5px; letter-spacing: 1px; }
+#quest-list { list-style: none; }
+#quest-list li { font-size: 13px; color: #d8e8cc; padding: 3px 0; }
+#quest-list li.done { color: #8fd07a; text-decoration: line-through; opacity: .85; }
 #toast { position: absolute; top: 104px; left: 50%; transform: translateX(-50%); color: #fff; font-weight: bold;
   font-size: 15px; text-shadow: 0 2px 6px #000; opacity: 0; transition: opacity .3s; pointer-events: none; }
 
@@ -59,6 +66,7 @@ html, body { width: 100%; height: 100%; background: #0d1a12; overflow: hidden;
 .sidepanel { position: absolute; top: 120px; right: 14px; width: 290px; z-index: 5;
   background: rgba(12, 24, 16, .92); border: 1px solid rgba(255,220,150,.45); border-radius: 14px;
   color: #f5ead0; padding: 14px; }
+.sidepanel.shift-left { right: 320px; }
 .sidepanel h3 { margin-bottom: 10px; color: #ffe9a8; font-size: 17px; }
 .recipe { display: flex; justify-content: space-between; align-items: center; gap: 8px;
   padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 13px; }
