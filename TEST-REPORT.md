@@ -92,7 +92,21 @@ EMBERFALL title card, "Start surviving" button, live forest behind it.
 
 ---
 
-## Kit 合规改动（2026-12-01 10:52–10:55 CST，本地改动，未提交）
+## 改版 v2（2026-12-01 13:15–17:30 CST，目标第 2 轮 18:00 评审）
+
+针对第 1 轮 2763/5597 名复盘的短板改版，已推 commit `ee05d59`：
+
+- **黑边修掉**：`#app`/`#game` 改为 `100vw/100vh`，`fitCanvasToWindow()` 把 canvas 后备缓冲设为窗口尺寸。注意 headless 截图时 `--window-size=1280,720` 的实际视口只有 1280×633（headless 预留 87px），须用 `--window-size=1280,807` 再裁掉底部 87px 才能得到真正的 1280×720。
+- **源码拆分**：`game.js`（1012 行）拆成 `util.js` / `world.js` / `actions.js` / `render.js` / `main.js`（classic scripts，共用全局作用域，按顺序加载），函数名描述性：`buildCampfire`、`craftSpear`、`huntWolf`、`drawWolfWithGlowingEyes`、`generateWorld` 等。dossier 文本 80,345 字节（< 163,840），无截断。
+- **世界变密**：松树 85 + 阔叶树 70、岩石 42、浆果 38、纤维 32；地表装饰草丛 520、花 70、蘑菇 26、石子 46、土块 34；飘云、鸟、蝴蝶、湖面反光+涟漪+闪光。
+- **角色放大**：玩家/狼/鹿/兔均放大 ~1.4 倍，标签加黑描边；狼夜里眼睛发光（黄色光晕）。
+- **光照**：白天暖阳光晕、篝火闪烁光圈（半径脉动）、夜晚遮罩 0.42→0.30、月光冷色、玩家光圈 170→235（火把 330）。
+- **系统展示**：新增任务追踪面板（砍 10 木、建篝火、造长矛、熬过第一夜、活过第 5 天）；建造/合成面板可左右并排打开；新增 `?shot=win` 第 5 天胜利画面预设。
+- **4 张新截图**（全部 headless Chromium 实拍，1280×720，JPEG q:v 3）：`01-cover-day-camp.jpg` 172,909 B（封面：白天营地全景，HUD+篝火+帐篷+工作台+鹿兔+湖+满库存）、`02-night-wolves.jpg` 149,973 B（夜晚三狼+篝火）、`03-build-craft.jpg` 195,138 B（建造+合成双面板）、`04-victory-day5.jpg` 102,755 B（胜利画面）。旧 4 张已删除。
+- **验证**：`node --check` 5 个新文件全过；浏览器内自测 `?selftest=1` 13/13 PASS、无 console 错误（重跑过两次：拆分后一次、最后改动后一次）；`MAKEFUN_OUTPUT_DIR=out node main.ts` 成功，dossier.json 910,928 B（< 1.5 MiB），4 张图顺序正确。
+- **未做**：未提交到 make.fun（提交由父级处理）；未动仓库 About 设置。
+
+# Kit 合规改动（2026-12-01 10:52–10:55 CST，本地改动，未提交）
 
 ### Kit 版本
 
