@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBERFALL — Survive the Wilds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- Top-left: survival stats -->
+  <div id="stats" class="panel">
+    <div class="stat"><span class="ico">❤</span><div class="bar"><div id="bar-hp" class="fill hp"></div></div><span id="txt-hp" class="val">100</span></div>
+    <div class="stat"><span class="ico">🍖</span><div class="bar"><div id="bar-hunger" class="fill hunger"></div></div><span id="txt-hunger" class="val">100</span></div>
+    <div class="stat"><span class="ico">💧</span><div class="bar"><div id="bar-thirst" class="fill thirst"></div></div><span id="txt-thirst" class="val">100</span></div>
+    <div class="stat" id="row-warmth"><span class="ico">🔥</span><div class="bar"><div id="bar-warmth" class="fill warmth"></div></div><span id="txt-warmth" class="val">100</span></div>
+  </div>
+
+  <!-- Top-center: day / time -->
+  <div id="clock" class="panel">
+    <div id="day-label">Day 1</div>
+    <div id="time-track"><div id="time-sun">☀</div></div>
+    <div id="time-label">Morning</div>
+  </div>
+
+  <!-- Top-right: buttons -->
+  <div id="sysbtns">
+    <button id="btn-sound" class="sysbtn" title="Sound on/off (M)">🔊 Sound</button>
+    <button id="btn-help" class="sysbtn" title="How to play (H)">? Help</button>
+    <button id="btn-pause" class="sysbtn" title="Pause (P)">⏸ Pause</button>
+  </div>
+
+  <!-- Objective -->
+  <div id="objective" class="panel">🎯 Survive 5 days — gather, build a camp, and live through the nights.</div>
+
+  <!-- Toasts -->
+  <div id="toast"></div>
+
+  <!-- Bottom: inventory hotbar -->
+  <div id="hotbar" class="panel"></div>
+
+  <!-- Bottom-right: context action -->
+  <button id="btn-action" class="actionbtn">Gather [E]</button>
+
+  <!-- Build panel -->
+  <div id="panel-build" class="sidepanel hidden">
+    <h3>🛠 Build</h3>
+    <div id="build-list"></div>
+    <button class="closebtn" data-close="panel-build">Close [B]</button>
+  </div>
+
+  <!-- Craft panel -->
+  <div id="panel-craft" class="sidepanel hidden">
+    <h3>⚒️ Craft</h3>
+    <div id="craft-list"></div>
+    <button class="closebtn" data-close="panel-craft">Close [C]</button>
+  </div>
+
+  <!-- Quick buttons to open panels -->
+  <div id="menubtns">
+    <button id="btn-build" class="menubtn">🛠 Build [B]</button>
+    <button id="btn-craft" class="menubtn">⚒️ Craft [C]</button>
+    <button id="btn-eat" class="menubtn">🍓 Eat berry [1]</button>
+    <button id="btn-drink" class="menubtn">💧 Drink [2]</button>
+  </div>
+
+  <!-- Help overlay -->
+  <div id="panel-help" class="overlay hidden">
+    <div class="card">
+      <h2>How to survive</h2>
+      <p><b>Move</b> — WASD / Arrow keys &nbsp;·&nbsp; <b>Gather / interact</b> — E or click a tree, rock, bush or the lake</p>
+      <p><b>Attack</b> — Space or click a wolf &nbsp;·&nbsp; <b>Build</b> — B &nbsp;·&nbsp; <b>Craft</b> — C &nbsp;·&nbsp; <b>Pause</b> — P &nbsp;·&nbsp; <b>Sound</b> — M</p>
+      <p>🌲 Chop trees for wood, ⛏️ mine rocks for stone, 🫐 pick berries to eat, 🌾 gather fiber.</p>
+      <p>🔥 Build a campfire before dark — wolves hunt at night, and the cold drains your health away from the fire.</p>
+      <p>🛖 Build a shelter to rest until morning and heal. ⚒️ Build a workbench to craft a spear.</p>
+      <p>🏆 <b>Win:</b> live through Day 5. 💀 <b>Lose:</b> your health reaches zero.</p>
+      <button id="btn-help-close" class="bigbtn">Got it</button>
+    </div>
+  </div>
+
+  <!-- Title overlay -->
+  <div id="overlay-title" class="overlay">
+    <div class="card title-card">
+      <div class="game-title">EMBERFALL</div>
+      <div class="game-sub">— Survive the Wilds —</div>
+      <p class="tagline">Five days. One clearing. Chop, build, eat, and do not let the night take you.</p>
+      <button id="btn-start" class="bigbtn">▶ Start surviving</button>
+      <p class="hint">WASD move · E gather · Space attack · B build · C craft · P pause</p>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <p>The wilds wait for no one — except now.</p>
+      <button id="btn-resume" class="bigbtn">▶ Resume</button>
+      <button id="btn-restart1" class="bigbtn ghost">↻ Restart</button>
+    </div>
+  </div>
+
+  <!-- End overlay -->
+  <div id="overlay-end" class="overlay hidden">
+    <div class="card">
+      <h2 id="end-title">You survived!</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="btn-restart2" class="bigbtn">↻ Play again</button>
+    </div>
+  </div>
+
+  <pre id="selftest" class="hidden"></pre>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

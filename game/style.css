@@ -1,0 +1,89 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #0d1a12; overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
+#app { position: relative; width: 1280px; height: 720px; margin: 0 auto;
+  background: #12241a; overflow: hidden; box-shadow: 0 0 60px rgba(0,0,0,.7); }
+#game { display: block; width: 1280px; height: 720px; }
+.panel { position: absolute; background: rgba(12, 24, 16, .78); border: 1px solid rgba(255, 220, 150, .35);
+  border-radius: 12px; color: #f5ead0; backdrop-filter: blur(2px); }
+.hidden { display: none !important; }
+
+/* stats */
+#stats { top: 12px; left: 12px; padding: 10px 12px; width: 250px; }
+.stat { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.stat .ico { width: 20px; text-align: center; font-size: 15px; }
+.stat .bar { flex: 1; height: 12px; background: rgba(255,255,255,.14); border-radius: 6px; overflow: hidden; }
+.stat .fill { height: 100%; border-radius: 6px; transition: width .25s; }
+.fill.hp { background: linear-gradient(90deg, #e5484d, #ff7a6b); width: 100%; }
+.fill.hunger { background: linear-gradient(90deg, #f5a623, #ffd166); width: 100%; }
+.fill.thirst { background: linear-gradient(90deg, #2f9df4, #7cc7ff); width: 100%; }
+.fill.warmth { background: linear-gradient(90deg, #ff6b35, #ffb347); width: 100%; }
+.stat .val { width: 28px; text-align: right; font-size: 13px; font-weight: bold; }
+
+/* clock */
+#clock { top: 12px; left: 50%; transform: translateX(-50%); padding: 8px 18px; text-align: center; min-width: 210px; }
+#day-label { font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #ffe9a8; }
+#time-track { position: relative; height: 8px; margin: 7px 0 5px; border-radius: 4px;
+  background: linear-gradient(90deg, #ffb347, #ffe9a8 25%, #7fb2ff 55%, #1c2a52 75%, #ffb347); }
+#time-sun { position: absolute; top: -8px; left: 5%; font-size: 15px; transform: translateX(-50%); }
+#time-label { font-size: 12px; color: #cfe3c0; letter-spacing: 1px; }
+
+/* system buttons */
+#sysbtns { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
+.sysbtn, .menubtn, .closebtn { cursor: pointer; border: 1px solid rgba(255,220,150,.4); border-radius: 9px;
+  background: rgba(12,24,16,.8); color: #f5ead0; font-size: 13px; font-weight: bold; padding: 8px 12px; }
+.sysbtn:hover, .menubtn:hover, .closebtn:hover { background: rgba(60, 100, 55, .9); }
+
+/* objective */
+#objective { top: 64px; left: 50%; transform: translateX(-50%); padding: 7px 16px; font-size: 13px; color: #ffe9a8; white-space: nowrap; }
+#toast { position: absolute; top: 104px; left: 50%; transform: translateX(-50%); color: #fff; font-weight: bold;
+  font-size: 15px; text-shadow: 0 2px 6px #000; opacity: 0; transition: opacity .3s; pointer-events: none; }
+
+/* hotbar */
+#hotbar { bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 9px 12px; }
+.slot { width: 64px; text-align: center; color: #f5ead0; }
+.slot .ic { font-size: 24px; line-height: 1.1; }
+.slot .nm { font-size: 10px; color: #cfe3c0; margin-top: 1px; }
+.slot .ct { font-size: 15px; font-weight: bold; color: #ffe9a8; }
+.slot.active { outline: 2px solid #ffd166; border-radius: 8px; background: rgba(255,209,102,.15); }
+
+/* action + menu buttons */
+.actionbtn { position: absolute; bottom: 96px; right: 16px; cursor: pointer; border: none; border-radius: 12px;
+  background: linear-gradient(180deg, #ffb347, #f08c1e); color: #2a1a05; font-size: 15px; font-weight: bold;
+  padding: 12px 18px; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+.actionbtn:hover { filter: brightness(1.1); }
+.actionbtn:disabled { opacity: .45; cursor: default; }
+#menubtns { position: absolute; bottom: 12px; left: 12px; display: flex; flex-direction: column; gap: 7px; }
+
+/* side panels */
+.sidepanel { position: absolute; top: 120px; right: 14px; width: 290px; z-index: 5;
+  background: rgba(12, 24, 16, .92); border: 1px solid rgba(255,220,150,.45); border-radius: 14px;
+  color: #f5ead0; padding: 14px; }
+.sidepanel h3 { margin-bottom: 10px; color: #ffe9a8; font-size: 17px; }
+.recipe { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 13px; }
+.recipe .cost { color: #cfe3c0; font-size: 12px; }
+.recipe button { cursor: pointer; border: none; border-radius: 8px; background: #ffb347; color: #2a1a05;
+  font-weight: bold; padding: 6px 10px; font-size: 12px; }
+.recipe button:disabled { opacity: .4; cursor: default; }
+.closebtn { margin-top: 12px; width: 100%; }
+
+/* overlays */
+.overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 12, 8, .62); }
+.card { background: rgba(16, 32, 22, .96); border: 1px solid rgba(255, 220, 150, .5); border-radius: 18px;
+  color: #f5ead0; padding: 28px 34px; max-width: 560px; text-align: center; box-shadow: 0 10px 50px rgba(0,0,0,.6); }
+.card h2 { color: #ffe9a8; margin-bottom: 12px; font-size: 26px; }
+.card p { margin: 8px 0; font-size: 14px; line-height: 1.55; color: #e8ddc0; }
+.game-title { font-size: 64px; font-weight: 900; letter-spacing: 8px; color: #ffb347;
+  text-shadow: 0 0 24px rgba(255, 150, 50, .55), 0 4px 0 #7a3c00; }
+.game-sub { font-size: 19px; letter-spacing: 5px; color: #cfe3c0; margin: 4px 0 14px; }
+.tagline { font-size: 15px !important; }
+.hint { font-size: 12px !important; color: #9db894 !important; }
+.bigbtn { cursor: pointer; border: none; border-radius: 12px; margin-top: 14px; padding: 13px 30px;
+  background: linear-gradient(180deg, #ffb347, #f08c1e); color: #2a1a05; font-size: 17px; font-weight: bold; }
+.bigbtn:hover { filter: brightness(1.12); }
+.bigbtn.ghost { background: transparent; border: 1px solid rgba(255,220,150,.5); color: #ffe9a8; margin-left: 10px; }
+#end-stats { font-size: 14px; color: #cfe3c0; line-height: 1.8; margin-top: 6px; }
+#selftest { position: absolute; left: 0; bottom: 0; z-index: 50; background: #000; color: #0f0;
+  font-size: 11px; max-width: 640px; max-height: 300px; overflow: auto; padding: 6px; }
